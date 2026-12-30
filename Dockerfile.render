@@ -20,8 +20,8 @@ COPY backend backend
 COPY sdk sdk
 COPY benchmarks/run.py benchmarks/run.py
 ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=2
-RUN python -m alembic upgrade head && python -m enterprise_sandbox.seed --seed 42 && chown -R 10001:10001 data
 COPY --from=ui /app/frontend/out /app/web
+RUN python -m alembic upgrade head && python -m enterprise_sandbox.seed --seed 42 && python -m backend.showcase && chown -R 10001:10001 data
 USER 10001
 ENV APP_ENV=judge NEXORA_BUSINESS_V2=1 PLANNER_MODE=rules
 CMD ["python", "-m", "backend.judge"]

@@ -8,14 +8,14 @@ import {
   Headphones,
 } from "lucide-react";
 import { policies } from "./Owner";
-type Sample = {
+export type Sample = {
   id: string;
   created: string;
   kind: string;
   reading: {
     sku?: number;
     metrics: Record<string, number>;
-    state: Record<string, number>;
+    state?: Record<string, number>;
   };
 };
 type Company = {
@@ -38,7 +38,9 @@ export function Pulse({
   request,
   snapshot,
   status,
+  embedded = false,
 }: {
+  embedded?: boolean;
   run: string;
   request: (path: string) => Promise<any>;
   snapshot: unknown;
@@ -77,14 +79,14 @@ export function Pulse({
       active = false;
     };
   }, [snapshot, chosen, run, request]);
-  if (!c) return failed ? <p>Business readings unavailable.</p> : null;
+  if (!c) return failed ? <p>Business readings unavailable.</p> : embedded ? <a href={"/business?run=" + run}>Open Business to connect a sandbox →</a> : null;
   const metric = c.alias === "retail" ? "shortage" : "backlog_growth";
   const goals = c.goals.filter((g) => g.metric === metric);
   const goal = goals.find((g) => g.active) || goals[0];
   return (
-    <section className="pulsePanel">
+    <div className={embedded ? "" : "pulsePanel"}>
       <div className="pulseHead">
-        <h2>Business trends</h2>
+        {!embedded && <h2>Business trends</h2>}
         <div className="pulseSwitch">
           {list.map((x) => (
             <button
@@ -134,7 +136,7 @@ export function Pulse({
       ) : (
         <p>{failed ? "Could not refresh readings." : "Loading readings…"}</p>
       )}
-    </section>
+    </div>
   );
 }
 export function HistoryChart({
@@ -152,7 +154,7 @@ export function HistoryChart({
 }) {
   const id = useId().replaceAll(":", "");
   const [bars, toggle] = useState(false),
-    [range, windowSize] = useState(20),
+    [range, windowSize] = useState(status === 'Replay' ? 40 : 20),
     [focus, pick] = useState(""),
     [q, ask] = useState(0);
   const retail = metric === "shortage",
@@ -242,7 +244,7 @@ export function HistoryChart({
             {fresh
               ? when(rows[last].created)
               : new Date(rows[last].created).toLocaleString()}{" "}
-            · {automation ? "Goal enabled" : "Automation off"}
+            · {status === "Replay" ? "Recorded demo" : automation ? "Goal enabled" : "Automation off"}
           </small>
           <h3>
             {retail

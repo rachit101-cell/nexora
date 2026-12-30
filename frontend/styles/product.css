@@ -1111,6 +1111,19 @@ body:has(dialog[open]) {
   margin-bottom: 18px;
   color: #284765;
 }
+.judgeTour .row { flex-wrap: wrap; gap: 6px; }
+.tourCases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.tourCases a { padding: 14px 18px; border-radius: 15px; background: #f3f7fc; color: #174999; transition: background .2s; }
+.tourCases a:hover, .tourCases a:focus-visible { background: #e2eeff; text-decoration: none; }
+.tourCases span, .tourLinks { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.tourCases strong { display: block; color: #132139; font-size: clamp(21px,2vw,30px); margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tourCases em { font-style: normal; color: #007352; }
+.tourCases small, .judgeTour .row small { color: #495e77; }
+.tourLinks { flex-wrap: wrap; gap: 12px; font-size: 14px; padding: 0 6px; }
+@media(max-width: 760px) {
+  .tourCases { grid-template-columns: 1fr; gap: 6px; }
+  .tourCases a { padding: 10px 14px; }
+}
 .judgeHint div {
   flex: 1 1 300px;
 }

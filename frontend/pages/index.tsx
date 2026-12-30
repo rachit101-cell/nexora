@@ -1,4 +1,4 @@
-import { Pulse, Ranking, Results } from "../Pulse";
+import { Pulse, HistoryChart, type Sample, Ranking, Results } from "../Pulse";
 import { Sessions, PlainFacts, words, policies, nameSession } from "../Owner";
 import { Decisions, Presentation } from "../Decision";
 import { Learning, Release } from "../Release";
@@ -437,7 +437,44 @@ function Bench({ can, post }: { can: boolean; post: Function }) {
     </section>
   );
 }
+type Example = { id: string; before: number; after: number };
+type BusinessExample = Example & { samples: Sample[]; target: number };
+type Tour = { run: string; retail: BusinessExample; saas: BusinessExample; repair: Example };
+
+function JudgeTour({ tour }: { tour: Tour }) {
+  const cases = [
+    ["retail", "Retail", "Projected shortage", "items"],
+    ["saas", "SaaS", "Queue growth", "jobs per cycle"],
+    ["repair", "Model recovery", "Forecast error", "items"],
+  ] as const;
+  return (
+    <section className="judgeTour">
+      <div className="row">
+        <h2>Explore three decisions</h2>
+        <small>Recorded sandbox evidence · Select a result for the full story</small>
+      </div>
+      <div className="tourCases">
+        {cases.map(([key, title, label, units]) => {
+          const result = tour[key];
+          const format = (value: number) => key === "repair" ? value.toFixed(2) : value;
+          return (
+            <a key={key} href={key === "repair"
+              ? "/incidents/" + result.id + "?run=" + tour.run
+              : "/present?run=" + tour.run + "&company=" + key + "&workflow=" + result.id}>
+              <span>{title}<ArrowUpRight size={17} /></span>
+              <strong>{format(result.before)} → <em>{format(result.after)}</em></strong>
+              <small>{label} · {units}</small>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
+  const [tour, setTour] = useState<Tour>();
+  const [chart, chooseChart] = useState<"retail" | "saas" | "current">("retail");
   const [business, showBusiness] = useState(false);
   const nav = navigation.filter((x) => business || x[0] !== "business");
   const [view, V] = useState(""),
@@ -482,6 +519,15 @@ export default function Home() {
           request("/runs?compact=true"),
         ]).then(([features, rows]) => {
           showBusiness(features.business);
+          if (hosted) {
+            setTour(features.showcase);
+            const requested = new URLSearchParams(location.search).get("run");
+            if (requested && requested !== features.showcase?.run &&
+                !rows.items.some((r: Run) => r.id === requested)) {
+              location.replace("/");
+              return { items: [] };
+            }
+          }
           return rows;
         });
       })
@@ -489,6 +535,7 @@ export default function Home() {
         R(x.items);
         I(
           new URLSearchParams(location.search).get("run") ||
+            (hosted && x.items.find((r: Run) => r.namespace?.startsWith("judge-"))?.id) ||
             x.items.find((r: Run) => !r.namespace?.startsWith("judge-"))?.id ||
             x.items[0]?.id ||
             "",
@@ -931,7 +978,7 @@ export default function Home() {
                 </div>
               )}
             </div>
-            {isDemo && (
+            {isDemo && (!tour || view !== "" || previousDemo) && (
               <div className="judgeHint">
                 <div>
                   <b>{previousDemo ? "Previous judge demo" : "Judge demo"}</b>
@@ -1071,10 +1118,10 @@ export default function Home() {
                         attention · {human(i.symptom)} <ArrowRight size={16} />
                       </a>
                     )}
-                    {business && (
+                    {tour ? <JudgeTour tour={tour} /> : business && (
                       <Decisions run={id} request={request} snapshot={snap} />
                     )}
-                    {business && (
+                    {business && !tour && (
                       <details className="starter">
                         <summary>How can I use this for my business?</summary>
                         <p>
@@ -1107,7 +1154,28 @@ export default function Home() {
                         <a href={url("business")}>Explore Business →</a>
                       </details>
                     )}
-                    {business && (
+                    {tour && (
+                      <section className="pulsePanel">
+                        <div className="pulseHead">
+                          <h2>Business trends</h2>
+                          <div className="pulseSwitch">
+                            {(["retail", "saas", "current"] as const).map(k =>
+                              <button key={k} aria-pressed={chart === k} onClick={() => chooseChart(k)}>
+                                {{retail: "Stock replay", saas: "Service replay", current: "Current session"}[k]}
+                              </button>
+                            )}
+                          </div>
+                          {chart !== "current" && <a href={"/present?run=" + tour.run + "&company=" + chart + "&workflow=" + tour[chart].id}>Review this decision →</a>}
+                        </div>
+                        {chart !== "current" ? (
+                          <HistoryChart key={chart} items={tour[chart].samples} target={tour[chart].target}
+                            status="Replay" automation={false} metric={chart === "retail" ? "shortage" : "backlog_growth"} />
+                        ) : (
+                          <Pulse key={id} run={id} request={request} snapshot={snap} status={live} embedded />
+                        )}
+                      </section>
+                    )}
+                    {business && !tour && (
                       <Pulse
                         key={id}
                         run={id}
@@ -1115,6 +1183,14 @@ export default function Home() {
                         snapshot={snap}
                         status={live}
                       />
+                    )}
+                    {tour && (
+                      <div className="tourLinks">
+                        <a href={url("business") + "&company=retail"}>Stock decisions →</a>
+                        <a href={url("business") + "&company=saas"}>Service decisions →</a>
+                        <a href={url("memory")}>What changed next →</a>
+                        <a href={url("benchmarks")}>Compare policies →</a>
+                      </div>
                     )}
                     <div className="grid metrics">
                       <Trend obs={snap.series} limit={limit} />

@@ -377,7 +377,11 @@ def create_app(engine=None):
 
     @api.get("/features")
     def features():
-        return {"business": enabled()}
+        result = {"business": enabled()}
+        showcase = db.ROOT / "data/showcase.json"
+        if judge and showcase.is_file():
+            result["showcase"] = json.loads(showcase.read_text(encoding="utf8"))
+        return result
 
     if enabled():
         from backend.business.api import mount as business_routes

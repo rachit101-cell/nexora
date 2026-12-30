@@ -51,7 +51,11 @@ The [Render Blueprint](render.yaml) creates one **Free** Docker web service. It 
 2. Use `render.yaml` at the repository root. Confirm that the preview lists only **one free web service** before selecting **Deploy Blueprint**.
 3. Open the web service's **Environment** page and reveal the generated `JUDGE_PASSWORD`. Use **judge** as the username in the browser sign-in prompt. Keep `SESSION_SECRET` private and share the judge password only with trusted reviewers.
 4. Use the service's default HTTPS URL. The application reads `RENDER_EXTERNAL_URL` for its origin checks. Request `/api/v1/ready` on that URL to check database and worker readiness without credentials. Allow time for cold starts.
-5. Follow the demo below. Judge access provides a shared operator workspace with synthetic data. Role switching, reviewer mode, live benchmark jobs and Gemini are disabled in this deployment. The recorded business comparison remains available.
+5. Open the base URL without a run ID. On **Overview**, select **Retail**, **SaaS**, or **Model recovery** to inspect a recorded decision. Switch between **Stock replay**, **Service replay**, and **Current session** to compare the seeded graphs with current readings.
+
+**How the examples are produced.** The [build script](backend/showcase.py) runs 25 accelerated monitoring cycles against synthetic data, injects a forecast fault and activates two bounded sandbox goals. It checks the recorded evidence and revokes business write permissions before the image can be published. The deployment resumes monitoring with those results available. Resetting starts a fresh session and preserves the replay links. Live graphs and new outcomes depend on what happens in the current session.
+
+**Access.** Judge access provides a shared operator workspace with synthetic data. Role switching, reviewer mode, live benchmark jobs and Gemini are disabled in this deployment. The recorded business comparison remains available.
 
 **Shared CPU.** Run one demo at a time. The judge worker batches model predictions for 30 synthetic cycles at a time. Faults, decisions and verification still run per cycle. The first cycle in a batch can take longer. The worker readiness window is 60 seconds in judge mode.
 
@@ -59,7 +63,7 @@ The [Render Blueprint](render.yaml) creates one **Free** Docker web service. It 
 
 ## Try the demo
 
-On **Overview**, select **New run** if the setup form is hidden. Keep **Learn from results** selected and choose **Start run**. Use the **Operator** role locally. The Render judge session selects it automatically.
+For a separate experiment, on **Overview** select **New run** if the setup form is hidden. Keep **Learn from results** selected and choose **Start run**. Use the **Operator** role locally. The Render judge session selects it automatically.
 
 ### 1. Break a forecast and watch the agents respond
 
