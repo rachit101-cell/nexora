@@ -1,0 +1,7 @@
+{
+  "version":"1","tick_seconds":5,"window":32,"bad_windows":2,
+  "mae_ratio":1.5,"mae_floor":2.0,"max_repaired_ratio":1.2,
+  "min_gain":0.2,"max_attempts":2,"cooldown_ticks":3,
+  "allowed_actions":["switch_version","restore_checkpoint"],
+  "selection_cost_weight":0.1,"latency_limit_ms":1500
+}

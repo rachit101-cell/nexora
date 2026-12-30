@@ -1,0 +1,44 @@
+name: nexora
+x-base: &base
+  image: nexora-local:1
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    APP_ENV: local
+    ORIGIN: http://localhost:3100
+  volumes:
+    - store:/app/data
+    - reports:/app/benchmarks/results
+services:
+  init:
+    build: .
+    <<: *base
+    command: ["sh","-ec","python -m alembic upgrade head && python -m enterprise_sandbox.seed --seed 42"]
+  api:
+    <<: *base
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["python","-m","uvicorn","backend.main:app","--host","0.0.0.0","--port","8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    <<: *base
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: on-failure
+  frontend:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3100:3000"
+volumes:
+  store:
+  reports:

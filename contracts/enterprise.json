@@ -1,0 +1,10 @@
+{
+ "enterprise":"retail-demo","seed":42,
+ "nodes":[
+  {"id":"demand","kind":"regressor","versions":["v1","v2"],"active":"v1"},
+  {"id":"inventory","kind":"optimizer","versions":["v1"],"active":"v1"},
+  {"id":"recommend","kind":"ranker","versions":["v1"],"active":"v1"},
+  {"id":"fraud","kind":"anomaly","versions":["v1"],"active":"v1"}
+ ],
+ "edges":[["demand","inventory"],["inventory","recommend"]]
+}

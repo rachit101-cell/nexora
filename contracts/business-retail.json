@@ -1,0 +1,9 @@
+{
+  "schema": 1, "domain": "retail", "units": "items",
+  "resources": ["forecast","reserve","shelf","shortage","recommendations","support"],
+  "edges": [["forecast","shortage"],["reserve","shelf"],["shelf","shortage"],["shelf","recommendations"],["shelf","support"]],
+  "goal": {"metric":"shortage","direction":"at_most","target":2},
+  "bounds": {"reserve_min":10,"max_move":10},
+  "tools": {"allocate":"release","release":"allocate"},
+  "initial": {"forecast":30,"shelf":20,"reserve":25}
+}

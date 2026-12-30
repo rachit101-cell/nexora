@@ -1,0 +1,11 @@
+.venv
+.env
+.git
+data
+**/__pycache__
+frontend/node_modules
+frontend/.next
+docs
+memory
+sdk/build
+sdk/*.egg-info

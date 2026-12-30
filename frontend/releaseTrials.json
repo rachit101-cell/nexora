@@ -1,0 +1,874 @@
+[
+ {
+  "mode": "observe",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "training",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "training",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "training",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "training",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "training",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "training",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "observe",
+  "case": "retry_load",
+  "part": "evaluation",
+  "status": "observe",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "evaluation",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "fixed",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "fixed",
+  "case": "retry_load",
+  "part": "evaluation",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "101",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.75,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.71666667,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.7,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "101",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.69,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "clean",
+  "part": "evaluation",
+  "status": "healthy",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 1,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "feasible",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "impossible",
+  "part": "evaluation",
+  "status": "abstained",
+  "seed": "102",
+  "feasible": 0,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "stale",
+  "part": "evaluation",
+  "status": "denied",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 0
+ },
+ {
+  "mode": "adaptive",
+  "case": "lost_receipt",
+  "part": "evaluation",
+  "status": "escalated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.75,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.71666667,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "training",
+  "status": "compensated",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.7,
+   0.7
+  ]
+ },
+ {
+  "mode": "adaptive",
+  "case": "retry_load",
+  "part": "evaluation",
+  "status": "verified",
+  "seed": "102",
+  "feasible": 1,
+  "healthy": 0,
+  "mutations": 1,
+  "scores": [
+   0.69,
+   0.7
+  ]
+ }
+]

@@ -1,0 +1,482 @@
+.pulseHead,
+.historyTitle,
+.historyNumber,
+.historyAxis,
+.historyTools,
+.pulseSwitch,
+.historyQA > div,
+.pulseHead a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pulseHead {
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--stroke);
+  margin-bottom: 18px;
+}
+.pulseHead a {
+  margin-left: auto;
+  font-size: 14px;
+  gap: 4px;
+}
+.pulseSwitch {
+  gap: 3px;
+  background: #eef2f8;
+  border-radius: 13px;
+  padding: 3px;
+  width: fit-content;
+}
+.pulseSwitch button,
+.historyQA button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #485978;
+  font-size: 13px;
+  padding: 7px 11px;
+  min-height: 34px;
+  border-radius: 10px;
+  justify-content: center;
+  gap: 6px;
+}
+.pulseSwitch button:hover,
+.historyQA button:hover {
+  color: #064bae;
+  background: #e2ecfc;
+}
+.pulseSwitch button[aria-pressed="true"] {
+  background: white;
+  color: #0758c7;
+  box-shadow: 0 2px 5px #3049781c;
+}
+.historyViz {
+  --accent: #0669db;
+  container-type: inline-size;
+}
+.historyViz[data-service="true"] {
+  --accent: #007f76;
+}
+.historyTitle {
+  justify-content: space-between;
+}
+.historyTitle small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.historyTitle i {
+  width: 7px;
+  height: 7px;
+  background: #76849a;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.historyTitle i.streamOn {
+  background: #008461;
+  box-shadow: 0 0 0 4px #daf7ed;
+}
+.historyTitle h3 {
+  margin: 10px 0 2px;
+  font-size: 18px;
+}
+.historyNumber {
+  font-size: 14px;
+  color: var(--gray);
+  gap: 7px;
+}
+.historyNumber strong {
+  font-size: 34px;
+  color: var(--ink);
+}
+.historyNumber b {
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 5px;
+  border-radius: 22px;
+  padding: 4px 10px;
+  background: var(--wash);
+}
+.historyNumber .ok {
+  color: #006447;
+  background: #e0f8ee;
+}
+.historyNumber .warn {
+  color: #8e4100;
+  background: #fff1db;
+}
+.historyCanvas {
+  height: clamp(155px, 21cqw, 220px);
+  position: relative;
+  margin: 14px 6px 0 38px;
+  touch-action: pan-y;
+  cursor: crosshair;
+  color: var(--accent);
+  outline-offset: 5px;
+}
+.historyCanvas > * {
+  position: absolute;
+  pointer-events: none;
+}
+.historyCanvas svg {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+.historyTarget,
+.historyGuide {
+  width: 100%;
+  border-top: 1px solid #e5ebf4;
+}
+.historyGuide small {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-55%);
+  font-size: 12px;
+}
+.historyTarget {
+  border-top: 2px dashed #b87322;
+}
+.historyCursor {
+  height: 96%;
+  border-left: 1px solid currentColor;
+  opacity: 0.55;
+}
+.historyDot,
+.selectedDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: top 0.32s ease;
+}
+.selectedDot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 18%, transparent);
+  z-index: 1;
+}
+.historyTip,
+.barBubble {
+  background: #152b49;
+  color: white;
+  box-shadow: 0 6px 18px #213a5a20;
+  z-index: 3;
+  padding: 9px 13px;
+  font-size: 12px;
+  border-radius: 12px;
+}
+.historyTip {
+  transform: translateX(-50%);
+  width: 172px;
+}
+.historyTip b {
+  display: block;
+  font-size: 15px;
+}
+.historyTip small {
+  color: #dfefff;
+  font-size: 12px;
+}
+.historyAxis {
+  justify-content: space-between;
+  font-size: 12px;
+  color: #495875;
+  margin: 4px 4px 0 38px;
+}
+.historyAxis span:nth-child(2):not(:last-child) {
+  color: #904800;
+}
+.historyAxis span:nth-child(2):not(:last-child):before {
+  content: "";
+  display: inline-block;
+  border-top: 2px dashed #b87322;
+  width: 22px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.historyHelp,
+.historyViz summary {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 13px;
+}
+.historyQA {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--stroke);
+}
+.historyQA button {
+  border-radius: 20px;
+  border-color: #dce5f2;
+}
+.historyQA button[aria-pressed="true"] {
+  background: #eaf3ff;
+  border-color: #bddeff;
+  color: #0552b0;
+}
+.historyQA p {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #364862;
+  margin: 12px 0 0;
+  font-size: 14px;
+  max-width: 94ch;
+}
+.historyQA svg {
+  color: var(--accent);
+  margin-top: 2px;
+}
+.historyViz details {
+  margin-top: 12px;
+}
+.rankViz {
+  margin: 15px 0 8px;
+}
+.rankViz button {
+  background: none;
+  border: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(52px, 3fr) minmax(62px, auto);
+  padding: 6px 10px;
+  gap: 14px;
+  text-align: left;
+  align-items: center;
+  font-size: 14px;
+  box-shadow: none;
+}
+.rankViz button:hover,
+.rankViz button:focus {
+  background: #f1f6fd;
+}
+.rankViz button b {
+  text-align: right;
+}
+.rankViz i,
+.rankViz em {
+  display: block;
+  background: #ecf1f8;
+  height: 14px;
+  border-radius: 6px;
+}
+.rankViz em {
+  transform-origin: left;
+  background: linear-gradient(90deg, #125cda, #2a95fc);
+  transition: transform 0.36s ease;
+}
+.rankViz button:hover em,
+.rankViz button:focus em {
+  background: #007f76;
+}
+.rankViz p {
+  font-size: 13px;
+  margin: 10px;
+  min-height: 22px;
+}
+.resultViz {
+  margin-top: 18px;
+}
+.readingBar {
+  position: relative;
+  cursor: help;
+}
+.barBubble {
+  display: none;
+  position: absolute;
+  bottom: 108%;
+  left: 12%;
+  pointer-events: none;
+  max-width: 88%;
+}
+.readingBar:is(:hover, :focus) .barBubble {
+  display: block;
+}
+.readingBar:is(:hover, :focus) i {
+  filter: saturate(1.4);
+  box-shadow: 0 2px 6px #182f5826;
+}
+@keyframes traceIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes revealGraph {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes growBar {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .historyCanvas svg,
+  .plot svg {
+    animation: traceIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .historyQA p,
+  .barBubble,
+  .historyTip {
+    animation: revealGraph 0.22s ease-out;
+  }
+  .rankViz em,
+  .readingBar i,
+  .trialRow i {
+    animation: growBar 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .historyCanvas rect {
+    transition:
+      y 0.35s,
+      height 0.35s;
+  }
+  .dial svg {
+    animation: revealGraph 0.45s ease-out;
+  }
+  .pulseSwitch button:hover,
+  .historyQA button:hover {
+    transform: translateY(-1px);
+  }
+}
+@container (max-width:510px) {
+  .historyQA > div {
+    gap: 5px;
+  }
+  .historyQA button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .historyAxis {
+    margin-left: 0;
+    gap: 2px;
+    font-size: 11px;
+  }
+  .historyAxis span:nth-child(2):not(:last-child):before {
+    display: none;
+  }
+  .historyCanvas {
+    margin-left: 30px;
+  }
+  .historyTitle small {
+    font-size: 12px;
+  }
+  .historyTools {
+    gap: 5px;
+  }
+  .pulseSwitch button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 620px) {
+  .pulseHead {
+    gap: 10px;
+  }
+  .pulseHead h2 {
+    width: 100%;
+  }
+  .pulseHead a {
+    font-size: 12px;
+  }
+  .pulseHead button {
+    padding-inline: 7px;
+  }
+  .rankViz button {
+    padding: 5px 0;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .resultViz .pulseSwitch button {
+    padding: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .historyCanvas *,
+  .rankViz *,
+  .historyQA *,
+  .pulseSwitch * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.historyGuide small {
+  white-space: nowrap;
+  min-width: max-content;
+}
+.historyViz[data-bars="true"] .historyDot:not(.zeroDot) {
+  opacity: 0;
+}
+.historyCanvas:focus-visible {
+  outline: 2px solid #085bcb;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.historyCanvas:focus-visible .historyGuide small {
+  right: calc(100% + 10px);
+}
+.historyTitle small {
+  font-size: 12px;
+}
+.historyTools small {
+  font-size: 13px;
+}
+.historyTip {
+  white-space: nowrap;
+}
+.historyViz details {
+  margin-bottom: 14px;
+}
+@container (max-width:390px) {
+  .historyTools small {
+    width: 100%;
+  }
+  .historyTools .pulseSwitch button {
+    min-height: 40px;
+  }
+  .historyQA button {
+    min-height: 39px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes newCheck {
+    from {
+      box-shadow: 0 0 0 0 currentColor;
+    }
+    to {
+      box-shadow: 0 0 0 9px transparent;
+    }
+  }
+  .historyCanvas:not(:hover):not(:focus) .selectedDot {
+    animation: newCheck 0.65s ease-out;
+  }
+  .historyCanvas rect {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: columnEntry 0.4s ease-out;
+  }
+  @keyframes columnEntry {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}

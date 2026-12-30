@@ -1,0 +1,9 @@
+{
+  "schema": 1, "domain": "saas", "units": "jobs_per_tick",
+  "resources": ["arrival_rate","workers","capacity","backlog_growth"],
+  "edges": [["arrival_rate","backlog_growth"],["workers","capacity"],["capacity","backlog_growth"]],
+  "goal": {"metric":"backlog_growth","direction":"at_most","target":0},
+  "bounds": {"max_workers":5,"max_move":2,"jobs_per_worker":10},
+  "tools": {"scale_up":"scale_down","scale_down":"scale_up"},
+  "initial": {"arrival_rate":37,"workers":2}
+}

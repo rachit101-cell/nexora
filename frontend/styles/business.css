@@ -1,0 +1,130 @@
+.companies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.companies a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid var(--stroke);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+}
+.companies a:hover,
+.companies a[aria-current] {
+  border-color: #2381ea;
+  background: #f2f8ff;
+  color: #085bbd;
+}
+.business small,
+.businessDrawer small {
+  display: block;
+  margin-top: 4px;
+}
+.business h2 {
+  text-transform: none;
+}
+.business select {
+  max-width: 100%;
+}
+.business .probe label {
+  flex-wrap: wrap;
+}
+.connection p {
+  margin: 0;
+  flex-basis: 100%;
+}
+.businessChart {
+  margin: 20px 0 32px;
+}
+.businessChart svg {
+  width: 100%;
+}
+.dependency,
+.flowRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  border: 0;
+  border-top: 1px solid var(--stroke);
+  padding: 12px 2px;
+}
+.dependency small {
+  margin: 0 0 0 auto;
+}
+.dependency svg,
+.flowRow svg {
+  color: var(--blue);
+}
+.flowRow {
+  width: 100%;
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+  justify-content: space-between;
+  border-radius: 0;
+  margin: 10px 0;
+  text-transform: capitalize;
+}
+.flowRow small {
+  text-transform: none;
+}
+.flowRow span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.businessDrawer {
+  width: min(100%, 510px);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  margin: 0 0 0 auto;
+  border: none;
+  padding: 28px;
+  box-shadow: -10px 0 50px #19374f18;
+}
+.businessDrawer::backdrop {
+  background: #10234247;
+  backdrop-filter: blur(3px);
+}
+.businessDrawer > .row:first-child {
+  position: sticky;
+  top: -28px;
+  background: white;
+  padding: 14px 0;
+  z-index: 2;
+}
+@media (max-width: 700px) {
+  .companies {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .companies a {
+    padding: 13px 16px;
+  }
+  .businessDrawer {
+    padding: 18px;
+  }
+  .businessDrawer > .row:first-child {
+    top: -18px;
+  }
+  .business .actions button {
+    white-space: normal;
+  }
+  .business .probe label {
+    display: grid;
+  }
+  .business .primary {
+    font-size: 14px;
+  }
+}

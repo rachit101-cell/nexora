@@ -1,0 +1,10 @@
+{
+  "run":{"seed":42,"mode":"adaptive"},
+  "fault":{"node":"demand","kind":"forecast_bias","ticks":12},
+  "benchmark":{"seeds":[42,43,44],"modes":["observe","fixed","adaptive"]},
+  "churn":{"inactive_days":47,"orders_90d":3,"tickets_90d":2},
+  "support":{"sku":3,"use_gemini":false},
+  "register":{"run_id":"0123456789abcdef0123","name":"local-orders","version":"v1","adapter":"external_regressor"},
+  "telemetry":{"run_id":"0123456789abcdef0123","integration_id":"12345678901234567890","samples":2,"latency_ms":3.5,"error_rate":0},
+  "pause":{"paused":true,"expected_revision":1}
+}

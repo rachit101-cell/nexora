@@ -1,0 +1,9 @@
+{
+  "revision": 2,
+  "nodes": [
+    {"id":"churn","kind":"logistic_regression","versions":["v1"],"active":"v1"},
+    {"id":"support","kind":"availability_agent","versions":["v1"],"active":"v1"}
+  ],
+  "edges": [["inventory","support"]],
+  "adapters":["external_regressor","external_classifier"]
+}
