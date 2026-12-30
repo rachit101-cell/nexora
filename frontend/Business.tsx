@@ -383,8 +383,7 @@ export default function Business({
         <section>
           <h2>Connect {labels[alias]}</h2>
           <p>
-            Read only until you approve a goal. This sandbox stays on your
-            computer.
+            Read only until you approve a goal. This sandbox uses synthetic data.
           </p>
           {can ? (
             <button

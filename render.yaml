@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: nexora-judge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: JUDGE_PASSWORD
+        generateValue: true

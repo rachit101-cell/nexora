@@ -1,4 +1,6 @@
+import os
 import time
+from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
 
 from backend import db
@@ -34,6 +36,14 @@ def loop():
     from enterprise_sandbox.seed import load
 
     obj = load(e)
+    judge = os.getenv("APP_ENV") == "judge"
+
+    @lru_cache(maxsize=4)
+    def window(seed, first):
+        # Batch model inference only. All actions, faults and checks still run per tick.
+        from benchmarks.run import prepare
+        return prepare(obj, seed, first)
+
     from backend import reports
     from backend.business.runtime import poll, pending_route
 
@@ -48,14 +58,21 @@ def loop():
         reports.poll(e, obj, pool)
         with db.tx(e) as d:
             due = d.rows(
-                "select id from runs where status='live' and next_tick<=?", db.now()
+                "select id,seed,last_tick from runs where status='live' and next_tick<=?", db.now()
             )
         for run in due:
             r = run["id"]
             from backend.executor import advance
 
-            if not pending_route(e, r) and tick(e, obj, r):
-                advance(e, obj, r)
+            if pending_route(e, r):
+                continue
+            models = obj
+            if judge:
+                beat(e)
+                models = window(run["seed"], 1 + (run["last_tick"] // 30) * 30)
+                beat(e)
+            if tick(e, models, r):
+                advance(e, models, r)
                 poll(e, r)
         time.sleep(0.3)
 

@@ -67,6 +67,10 @@ def create_app(engine=None):
     tokens = {
         hashlib.sha256((secret + role).encode()).hexdigest(): role for role in roles
     }
+    judge = os.getenv("APP_ENV") == "judge"
+    if judge:
+        from backend.judge import credentials
+        expected = credentials(origin, secret)
     app = FastAPI(title="Nexora")
     api = APIRouter(prefix="/api/v1")
 
@@ -100,7 +104,16 @@ def create_app(engine=None):
     async def access(q: Request, call_next):
         q.state.rid = uid()
         path = q.url.path
-        if path not in [
+        if judge and path not in ("/api/v1/health", "/api/v1/ready"):
+            supplied = q.headers.get("authorization", "").encode()
+            if not secrets.compare_digest(expected, supplied):
+                return JSONResponse(
+                    {"detail": "Judge sign-in required"}, status_code=401,
+                    headers={"WWW-Authenticate": 'Basic realm="NEXORA"', "Cache-Control": "no-store"},
+                )
+            if q.method == "POST" and path == "/api/v1/benchmarks":
+                return error(q, 403, "Use the recorded comparison on this demo")
+        if (not judge or path.startswith("/api/")) and path not in [
             "/api/v1/health",
             "/api/v1/ready",
             "/api/v1/session",
@@ -150,11 +163,18 @@ def create_app(engine=None):
         res.headers["Cache-Control"] = (
             "no-store, no-transform" if path.endswith("/events") else "no-store"
         )
+        if judge:
+            res.headers["X-Frame-Options"] = "DENY"
+            res.headers["Referrer-Policy"] = "same-origin"
+            res.headers["X-Content-Type-Options"] = "nosniff"
         return res
 
     @api.get("/session")
     def session(q: Request, role: str = "operator"):
-        if (
+        if judge:
+            if role != "operator" or q.headers.get("x-nexora") != "1":
+                fail(403, "Only the judge operator session is available")
+        elif (
             not local
             or role not in roles
             or q.headers.get("x-nexora") != "1"
@@ -227,7 +247,7 @@ def create_app(engine=None):
         try:
             with tx(e) as d:
                 last = d.sql("select at from heartbeat").scalar()
-                live = bool(last and db.now() - last < 15)
+                live = bool(last and db.now() - last < (60 if judge else 15))
                 return JSONResponse(
                     dict(database=True, worker=live, heartbeat=last),
                     200 if live else 503,
@@ -238,6 +258,8 @@ def create_app(engine=None):
     @api.post("/runs", status_code=201)
     def start(q: Request, body: Run):
         def add(d):
+            if judge and body.review:
+                fail(403, "Reviewer mode is unavailable in the shared demo")
             if d.sql("select count(*) from runs where status='live'").scalar() >= 8:
                 fail(429, "Pause another run first")
             return db.create_run(d, **body.model_dump())
@@ -365,6 +387,9 @@ def create_app(engine=None):
 
         demo_routes(api, mutate, change_status, Pause)
     app.include_router(api)
+    if judge:
+        from backend.judge import mount_ui
+        mount_ui(app)
     return app
 
 

@@ -12,7 +12,7 @@ POLICY = "sandbox-1"
 def enabled():
     return (
         os.getenv("NEXORA_BUSINESS_V2", "0") in ("1", "true")
-        and os.getenv("APP_ENV", "local") == "local"
+        and os.getenv("APP_ENV", "local") in ("local", "judge")
     )
 
 

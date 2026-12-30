@@ -45,8 +45,10 @@ def isolated(obj):
     return e
 
 
-def prepare(obj, s):
-    batches = obj["days"][170:] + [fleet.live(obj, s, t) for t in range(1, 31)]
+def prepare(obj, s, first_tick=1):
+    batches = obj["days"][170:] + [
+        fleet.live(obj, s, t) for t in range(first_tick, first_tick + 30)
+    ]
     X = seed.features(obj["encoder"], np.vstack([b.x for b in batches]))
     predicted = {
         v: model.predict(X).reshape(-1, 32) for v, model in obj["models"].items()

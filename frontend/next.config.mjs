@@ -1,4 +1,7 @@
-export default {
+export default process.env.NEXT_PUBLIC_JUDGE_DEMO === "1" ? {
+  output: "export",
+  experimental: { cpus: 1 },
+} : {
   devIndicators: false,
   compress: false,
   experimental: { cpus: 1 },

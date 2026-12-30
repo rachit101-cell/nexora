@@ -2,6 +2,7 @@ import { Pulse, Ranking, Results } from "../Pulse";
 import { Sessions, PlainFacts, words, policies, nameSession } from "../Owner";
 import { Decisions, Presentation } from "../Decision";
 import { Learning, Release } from "../Release";
+const hosted = process.env.NEXT_PUBLIC_JUDGE_DEMO === "1";
 const guide: Record<string, string> = {
   "": "Nexora monitors goals, takes approved actions and checks the results.",
   fleet:
@@ -11,7 +12,7 @@ const guide: Record<string, string> = {
   business:
     "Choose a business, set a measurable goal and review the effect of each change.",
   memory: "See which actions passed verification and how their scores changed.",
-  lab: "Test recovery under a controlled failure in the local sandbox.",
+  lab: "Test recovery under a controlled failure in the sandbox.",
   benchmarks: "Compare policies on identical synthetic workloads.",
   governance:
     "Review permissions, stop automation or respond to a pending request.",
@@ -472,7 +473,7 @@ export default function Home() {
   const refresh = useRef<() => void>(() => {});
   useEffect(() => {
     V(location.pathname.split("/")[1]);
-    const role = sessionStorage.getItem("role") || "operator";
+    const role = hosted ? "operator" : sessionStorage.getItem("role") || "operator";
     request("/session?role=" + role)
       .then((x) => {
         A(x.role);
@@ -747,7 +748,7 @@ export default function Home() {
             <div className="environment">
               <Cpu size={18} />
               <div>
-                Local sandbox
+                {hosted ? "Shared demo" : "Local sandbox"}
                 <small>
                   {run?.extensions?.provider.enabled && run.mode === "adaptive"
                     ? "Gemini enabled"
@@ -761,9 +762,9 @@ export default function Home() {
               </i>
               <span>
                 {role || "Account"}
-                <small>Local role</small>
+                <small>{hosted ? "Judge access" : "Local role"}</small>
               </span>
-              <ChevronsUpDown size={16} />
+              {!hosted && <><ChevronsUpDown size={16} />
               <select
                 aria-label="Local role"
                 value={role}
@@ -775,7 +776,7 @@ export default function Home() {
                 {["operator", "viewer", "reviewer"].map((x) => (
                   <option key={x}>{x}</option>
                 ))}
-              </select>
+              </select></>}
             </label>
           </div>
         </aside>
@@ -790,7 +791,7 @@ export default function Home() {
               <PanelLeft size={19} />
             </button>
             <span className="badge">
-              <Store size={17} /> Local sandbox
+              <Store size={17} /> {hosted ? "Shared demo" : "Local sandbox"}
             </span>
             <span className="slash">/</span>
             <Sessions
@@ -1024,6 +1025,7 @@ export default function Home() {
                   <label>
                     <input
                       type="checkbox"
+                      disabled={hosted}
                       checked={review}
                       onChange={(e) => W(e.target.checked)}
                     />{" "}
@@ -1056,7 +1058,7 @@ export default function Home() {
             {view === "benchmarks" && role && (
               <>
                 {business && <Release />}
-                <Bench can={can} post={post} />
+                {!hosted && <Bench can={can} post={post} />}
               </>
             )}
             {snap && run && (

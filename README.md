@@ -6,7 +6,7 @@ A store can run short of stock even when its forecast is accurate. NEXORA checks
 
 In a local sandbox, NEXORA monitors both. An operator sets a goal and approves limits once. A background worker can then compare actions, execute an authorized change, and check the result without waiting for another click.
 
-[Quick start](#quick-start) · [Try the demo](#try-the-demo) · [How it works](#how-it-works) · [Benchmark results](#benchmark-results) · [Development](#development)
+[Quick start](#quick-start) · [Render Free](#render-free-judge-demo) · [Try the demo](#try-the-demo) · [How it works](#how-it-works) · [Benchmark results](#benchmark-results) · [Development](#development)
 
 ## One coordinator, two businesses
 
@@ -21,7 +21,7 @@ In a local sandbox, NEXORA monitors both. An operator sets a goal and approves l
 The [retail](contracts/business-retail.json) and [SaaS](contracts/business-saas.json) catalogs define different resources, dependencies, units, and reversible actions. Both use the same [workflow planner](backend/business/planner.py) and [execution runtime](backend/business/runtime.py).
 
 > **Scope**  
-> This is a single-tenant demonstration with synthetic workloads. Keep it on localhost. The local role selector is for testing, and the application does not provide public sign-in. The demo requires no API key or paid service.
+> This is a single-tenant demonstration with synthetic workloads. Keep the local Docker Compose stack on localhost. For trusted reviewers, use the separate password-protected Render demo below. Neither configuration supports independent customer accounts. The demo requires no API key or paid service.
 
 ## Quick start
 
@@ -43,9 +43,23 @@ docker compose -f compose.yaml -f compose.v2.yaml logs --tail=60 init api worker
 
 Use both Compose files. The [v2 override](compose.v2.yaml) enables business automation, uses a separate local data volume, and selects the rules planner. It ignores the parent environment file and disables Gemini for this stack.
 
+## Render Free judge demo
+
+The [Render Blueprint](render.yaml) creates one **Free** Docker web service. It serves the exported dashboard, API, and one background worker in a single Python process. The [image build](Dockerfile.render) runs migrations and seeds synthetic models before startup. There is no paid database or separate worker.
+
+1. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint**. Connect this repository and select `main`.
+2. Use `render.yaml` at the repository root. Confirm that the preview lists only **one free web service** before selecting **Deploy Blueprint**.
+3. Open the web service's **Environment** page and reveal the generated `JUDGE_PASSWORD`. Use **judge** as the username in the browser sign-in prompt. Keep `SESSION_SECRET` private and share the judge password only with trusted reviewers.
+4. Use the service's default HTTPS URL. The application reads `RENDER_EXTERNAL_URL` for its origin checks. Request `/api/v1/ready` on that URL to check database and worker readiness without credentials. Allow time for cold starts.
+5. Follow the demo below. Judge access provides a shared operator workspace with synthetic data. Role switching, reviewer mode, live benchmark jobs and Gemini are disabled in this deployment. The recorded business comparison remains available.
+
+**Shared CPU.** Run one demo at a time. The judge worker batches model predictions for 30 synthetic cycles at a time. Faults, decisions and verification still run per cycle. The first cycle in a batch can take longer. The worker readiness window is 60 seconds in judge mode.
+
+**Temporary storage.** Render Free can spin down after inactivity. A spin-down, restart, or redeploy can erase sessions, evidence and learned scores. A health monitor cannot guarantee uptime or preserve that history. Use the local Compose stack for persistent demonstrations. See [Render Free limits](https://render.com/docs/free).
+
 ## Try the demo
 
-On **Overview**, select **New run** if the setup form is hidden. Keep **Learn from results** selected and choose **Start run**. Use the local **Operator** role for these exercises.
+On **Overview**, select **New run** if the setup form is hidden. Keep **Learn from results** selected and choose **Start run**. Use the **Operator** role locally. The Render judge session selects it automatically.
 
 ### 1. Break a forecast and watch the agents respond
 
